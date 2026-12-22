@@ -3,7 +3,7 @@ import { UserPlus, Users, UserCheck, Snowflake, UserX, Trash2 } from 'lucide-rea
 import { useApp } from '../store/AppStore.jsx';
 import { useUi } from '../store/UiContext.jsx';
 import { computeStats, filterMembers } from '../utils/metrics.js';
-import { Card, StatCard, Badge, Modal, Avatar, Button? } from '../components/ui.jsx';
+import { Card, StatCard, Badge, Modal, Avatar } from '../components/ui.jsx';
 import MembersTable, { MemberToolbar } from '../components/MembersTable.jsx';
 
 export default function MemberManagement() {
