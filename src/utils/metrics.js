@@ -1,4 +1,4 @@
-import { daysUntil, parseISO } from '../data/sampleData.js';
+import { daysUntil, parseISO, TODAY_ISO } from '../data/sampleData.js';
 
 export const EXPIRING_WINDOW_DAYS = 30;
 
@@ -128,7 +128,7 @@ export function computeStats(members, payments, plans) {
   const outstanding = pending.reduce((s, p) => s + p.amount, 0);
 
   // Revenue in the last 30 days vs prior 30 days
-  const nowKey = parseISO(new Date().toISOString().slice(0, 10));
+  const nowKey = parseISO(TODAY_ISO);
   const inWindow = (p, from, to) => {
     const t = parseISO(p.date);
     return t >= nowKey - from * 86400000 && t <= nowKey - to * 86400000;
