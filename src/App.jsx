@@ -67,7 +67,7 @@ function Shell() {
           </footer>
         </div>
       </div>
-      <MemberModals modal={modal} onClose={closeModal} />
+      <MemberModals modal={modal} onClose={closeModal} onSwitch={setModal} />
       <Toaster />
     </UiProvider>
   );

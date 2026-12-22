@@ -333,7 +333,7 @@ function MemberDetails({ member, onClose, onEdit, onRenew }) {
   );
 }
 
-export default function MemberModals({ modal, onClose }) {
+export default function MemberModals({ modal, onClose, onSwitch }) {
   const { memberMap, plans } = useApp();
   const member = modal.memberId ? memberMap[modal.memberId] : null;
 
@@ -373,19 +373,15 @@ export default function MemberModals({ modal, onClose }) {
     const plan = plans.find((p) => p.id === member.planId);
     return (
       <Modal open title="Member Profile" subtitle="Full membership record" onClose={onClose} size="lg">
-        <MemberDetails member={{ ...member, planName: plan?.name }} onClose={onClose} onEdit={(id) => modal.type && openMemberModal(id)} onRenew={(id) => openMemberModal(id, 'renew')} />
+        <MemberDetails
+          member={{ ...member, planName: plan?.name }}
+          onClose={onClose}
+          onEdit={(id) => onSwitch?.({ type: 'edit', memberId: id })}
+          onRenew={(id) => onSwitch?.({ type: 'renew', memberId: id })}
+        />
       </Modal>
     );
   }
 
   return null;
-}
-
-// Helper used by the details view to switch modal type while keeping the same member.
-let switchHandler = null;
-export function registerModalSwitch(handler) {
-  switchHandler = handler;
-}
-function openMemberModal(id, type = 'edit') {
-  if (switchHandler) switchHandler({ type, memberId: id });
 }
